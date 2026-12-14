@@ -4,6 +4,15 @@ This repository accompanies Alida Chittolina's 2026 MSc dissertation at Queen Ma
 
 *Machine-Learning Prediction of Solvation Free Energy: Fingerprints, Physicochemical Descriptors, and Molecular Graph Networks*.
 
+## Journal article: data and code
+
+The work was developed into the article *Split Protocol Determines the Apparent Ranking of Molecular Representations for Solvation Free Energy Prediction* (A. Chittolina, M. Anselmi and D. Di Tommaso). The data and code of the article are archived on Zenodo:
+
+- Data (CC BY-SA 4.0): https://doi.org/10.5281/zenodo.25192557
+- Code (MIT): https://doi.org/10.5281/zenodo.25195079
+
+Use the Zenodo records to reproduce the article. This repository keeps the MSc dissertation material.
+
 ## Project overview
 
 The project investigates how molecular representation and evaluation protocol affect machine-learning predictions of solvation free energy. It compares:
@@ -28,9 +37,10 @@ The models were examined using fixed-random, entity-disjoint, scaffold-disjoint,
 └── data/
     ├── SAMPL.csv
     ├── ML_Gibbs_Full_Database.csv
+    ├── DATA_SOURCES.md
     └── dft/
-        ├── dft_summary_20260724.csv
-        └── dft_file_audit_20260724.csv
+        ├── dft_summary_59_solutes.csv
+        └── dft_energy_components_55.csv
 ```
 
 ## Notebooks
@@ -45,8 +55,10 @@ Notebook outputs and execution counts were cleared to produce a compact, privacy
 
 - `SAMPL.csv`: 642 aqueous molecules with SMILES, experimental hydration free energies, and calculated reference values.
 - `ML_Gibbs_Full_Database.csv`: 6,239 solute-solvent pairs, molecular identifiers, solvent classes, paired RDKit descriptors, and the `dG` target.
-- `dft_summary_20260724.csv`: gas- and water-phase Gibbs energies, calculated DFT hydration free energies, frequency checks, status, and notes.
-- `dft_file_audit_20260724.csv`: audit of Gaussian termination, optimisation, frequencies, thermochemistry, warnings, and failure reasons.
+- `dft_summary_59_solutes.csv`: for all 59 calculated solutes, gas- and water-phase Gibbs energies, the DFT hydration free energy, frequency checks, audit status, and whether the solute is in the 55-solute benchmark.
+- `dft_energy_components_55.csv`: for the 55 benchmark solutes, the energy components, the experimental value, the error, and a check that each optimized structure matches its SMILES.
+
+Sources and licence of the data files: see `data/DATA_SOURCES.md`. `ML_Gibbs_Full_Database.csv` contains Solv@TUM data and is shared under CC BY-SA 4.0.
 
 The DFT hydration free energy was calculated as:
 
@@ -54,7 +66,9 @@ The DFT hydration free energy was calculated as:
 Delta G_solv = (G_SMD,water - G_gas) × 627.509474
 ```
 
-The dissertation's final DFT/model comparison used the audited 55-molecule intersection. The DFT CSVs retain the wider candidate set so that the audit decisions remain transparent.
+The DFT/model comparison uses the 55 solutes that pass the audit. `dft_summary_59_solutes.csv` keeps the 4 solutes that were not accepted, so that the audit decisions remain transparent.
+
+**Correction (December 2026).** In seven of the original Gaussian inputs the structure was a different isomer from the intended solute (for example acenaphthene instead of fluorene and isoquinoline instead of quinoline). The seven solutes were recalculated with the correct structures, and the tables above contain the corrected values. They replace `dft_summary_20260724.csv` and `dft_file_audit_20260724.csv`, which are still in the git history. DFT values for these seven solutes in the MSc dissertation come from the earlier, incorrect structures.
 
 ## Installation
 
